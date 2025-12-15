@@ -2,10 +2,14 @@ import { useState } from 'react';
 import {
     Home, ShoppingBag, Shield, Clock, Settings, HelpCircle,
     Bell, Menu, X, CheckCircle,
-    ArrowRight, Search, Filter, Plus
+    ArrowRight, Plus
 } from 'lucide-react';
 import { DisputesManagement } from '@/components/DisputesManagement';
 import StatusBadge from '@/components/StatusBadge';
+import { BuyerOrders } from '@/components/BuyerOrders';
+import { BuyerHistory } from '@/components/BuyerHistory';
+import { BuyerSettings } from '@/components/BuyerSettings';
+import { BuyerSupport } from '@/components/BuyerSupport';
 
 // Types
 interface Order {
@@ -202,30 +206,7 @@ export function BuyerDashboard() {
         </div>
     );
 
-    const renderOrders = () => (
-        <div className="space-y-6">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-                <h2 className="text-2xl font-bold">My Orders</h2>
-                <div className="flex gap-2 w-full md:w-auto">
-                    <div className="relative flex-1 md:w-64">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
-                        <input
-                            type="text"
-                            placeholder="Search orders..."
-                            className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-green-500"
-                        />
-                    </div>
-                    <button className="px-4 py-2 border border-gray-200 rounded-lg hover:bg-gray-50 transition flex items-center gap-2">
-                        <Filter size={18} />
-                        Filter
-                    </button>
-                </div>
-            </div>
 
-            {/* Reusing Home Tab Order List Logic for now, expanded in real app */}
-            {renderHome()}
-        </div>
-    );
 
     const renderPaymentModal = () => (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
@@ -374,11 +355,11 @@ export function BuyerDashboard() {
                 <div className="flex-1 overflow-y-auto p-4 md:p-8">
                     <div className="max-w-5xl mx-auto">
                         {activeTab === 'home' && renderHome()}
-                        {activeTab === 'orders' && renderOrders()}
+                        {activeTab === 'orders' && <BuyerOrders />}
                         {activeTab === 'disputes' && <DisputesManagement />}
-                        {activeTab === 'settings' && <div className="p-12 text-center text-gray-500">Settings coming soon...</div>}
-                        {activeTab === 'support' && <div className="p-12 text-center text-gray-500">Support coming soon...</div>}
-                        {activeTab === 'history' && <div className="p-12 text-center text-gray-500">Transaction History coming soon...</div>}
+                        {activeTab === 'history' && <BuyerHistory />}
+                        {activeTab === 'settings' && <BuyerSettings />}
+                        {activeTab === 'support' && <BuyerSupport />}
                     </div>
                 </div>
             </div>
