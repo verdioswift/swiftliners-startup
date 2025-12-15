@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { 
+import {
   Home, ShoppingBag, Wallet, AlertTriangle, Share2, Settings, HelpCircle,
   MessageSquare, TrendingUp, Phone, Mail, Plus,
   ChevronRight, Bell, Menu, X, CheckCircle, Clock,
@@ -89,7 +89,7 @@ export function SellerDashboard() {
   ];
 
   const getStatusColor = (status: string) => {
-    switch(status) {
+    switch (status) {
       case 'pending': return 'bg-yellow-500/20 text-yellow-600 border-yellow-200';
       case 'shipped': return 'bg-blue-500/20 text-blue-600 border-blue-200';
       case 'completed': return 'bg-green-500/20 text-green-600 border-green-200';
@@ -142,7 +142,7 @@ export function SellerDashboard() {
           <div>
             <h1 className="text-4xl font-bold mb-2">Welcome back, {profile.name}! 👋</h1>
             <p className="text-blue-100">
-              {profile.verified ? '✅ Verified Seller' : '⏳ Pending Verification'} 
+              {profile.verified ? '✅ Verified Seller' : '⏳ Pending Verification'}
               {profile.memberSince && ` • Member since ${profile.memberSince}`}
               {profile.isActive && ' • 🟢 Active Now'}
             </p>
@@ -173,8 +173,8 @@ export function SellerDashboard() {
         <div className="bg-white border border-green-200 rounded-xl p-6">
           <p className="text-gray-600 text-sm mb-2">Available to Withdraw</p>
           <p className="text-3xl font-bold text-green-600 mb-4">KES {wallet.available.toLocaleString()}</p>
-          <button 
-            onClick={() => setWithdrawalModal(true)} 
+          <button
+            onClick={() => setWithdrawalModal(true)}
             className="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition font-semibold"
           >
             Withdraw Now
@@ -273,8 +273,8 @@ export function SellerDashboard() {
         <div className="bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl p-8 text-white">
           <p className="text-green-100 mb-2">Available to Withdraw</p>
           <p className="text-4xl font-bold mb-4">KES {wallet.available.toLocaleString()}</p>
-          <button 
-            onClick={() => setWithdrawalModal(true)} 
+          <button
+            onClick={() => setWithdrawalModal(true)}
             className="w-full bg-white text-green-600 py-3 rounded-lg hover:bg-gray-100 transition font-bold"
           >
             💸 Withdraw
@@ -378,28 +378,28 @@ export function SellerDashboard() {
       <div className="bg-white rounded-xl border border-gray-200 p-8">
         <h3 className="text-2xl font-bold mb-6">🔗 Create Payment Link</h3>
         <div className="space-y-4">
-          <input 
-            type="text" 
-            placeholder="Item Name" 
+          <input
+            type="text"
+            placeholder="Item Name"
             value={paymentLinkForm.itemName}
             onChange={(e) => setPaymentLinkForm(prev => ({ ...prev, itemName: e.target.value }))}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-blue-500" 
+            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-blue-500"
           />
-          <textarea 
-            placeholder="Item Description (optional)" 
+          <textarea
+            placeholder="Item Description (optional)"
             value={paymentLinkForm.description}
             onChange={(e) => setPaymentLinkForm(prev => ({ ...prev, description: e.target.value }))}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-blue-500" 
+            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-blue-500"
             rows={3}
           />
-          <input 
-            type="number" 
-            placeholder="Price (KES)" 
+          <input
+            type="number"
+            placeholder="Price (KES)"
             value={paymentLinkForm.price}
             onChange={(e) => setPaymentLinkForm(prev => ({ ...prev, price: e.target.value }))}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-blue-500" 
+            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-blue-500"
           />
-          <button 
+          <button
             onClick={handleCreatePaymentLink}
             className="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white py-3 rounded-lg hover:shadow-lg transition font-bold text-lg"
           >
@@ -464,7 +464,7 @@ export function SellerDashboard() {
         </div>
       </div>
 
-      <button 
+      <button
         onClick={() => navigate('/')}
         className="w-full bg-red-600 text-white py-3 rounded-lg hover:bg-red-700 transition font-bold text-lg"
       >
@@ -491,7 +491,7 @@ export function SellerDashboard() {
         <div className="bg-white rounded-xl border border-gray-200 p-6 text-center hover:shadow-lg transition cursor-pointer">
           <Mail className="w-12 h-12 mx-auto mb-4 text-green-600" />
           <p className="font-bold mb-2">Email Support</p>
-          <p className="text-sm text-gray-600 mb-4">support@paying-zee.com</p>
+          <p className="text-sm text-gray-600 mb-4">support@swiftline.com</p>
           <button className="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition font-semibold">
             Send Email
           </button>
@@ -536,11 +536,11 @@ export function SellerDashboard() {
             <button onClick={() => setSidebarOpen(!sidebarOpen)} className="md:hidden text-gray-700">
               {sidebarOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
-            <div 
+            <div
               className="text-2xl font-black bg-gradient-to-r from-green-400 to-emerald-500 bg-clip-text text-transparent cursor-pointer"
               onClick={() => navigate('/')}
             >
-              paying-zee
+              SWIFTLINE
             </div>
           </div>
           <div className="flex items-center gap-4">
@@ -567,11 +567,10 @@ export function SellerDashboard() {
                     setActiveTab(item.id);
                     setSidebarOpen(false);
                   }}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition ${
-                    activeTab === item.id
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition ${activeTab === item.id
                       ? 'bg-blue-600 text-white font-semibold'
                       : 'text-gray-700 hover:bg-gray-100'
-                  }`}
+                    }`}
                 >
                   <Icon size={20} />
                   <span>{item.label}</span>
@@ -594,9 +593,9 @@ export function SellerDashboard() {
       </div>
 
       {/* Withdrawal Modal */}
-      <WithdrawalModal 
-        isOpen={withdrawalModal} 
-        onClose={() => setWithdrawalModal(false)} 
+      <WithdrawalModal
+        isOpen={withdrawalModal}
+        onClose={() => setWithdrawalModal(false)}
         availableBalance={wallet.available}
       />
 

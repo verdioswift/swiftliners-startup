@@ -6,9 +6,9 @@ interface StatusBadgeProps {
   size?: 'sm' | 'md' | 'lg';
 }
 
-const statusConfig: Record<string, { 
-  label: string; 
-  icon: React.ElementType; 
+const statusConfig: Record<string, {
+  label: string;
+  icon: React.ElementType;
   colors: string;
 }> = {
   pending: {
@@ -40,6 +40,11 @@ const statusConfig: Record<string, {
     label: 'Cancelled',
     icon: XCircle,
     colors: 'bg-gray-50 text-gray-600 border-gray-200 shadow-gray-100',
+  },
+  delivered: {
+    label: 'Delivered',
+    icon: Package,
+    colors: 'bg-teal-50 text-teal-700 border-teal-200 shadow-teal-100',
   },
 };
 

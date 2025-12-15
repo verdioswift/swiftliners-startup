@@ -5,7 +5,7 @@ import whatsappLogo from '@/assets/whatsapp-logo.jpg';
 import facebookLogo from '@/assets/facebook-logo.png';
 
 export function HomePage() {
-  const [scrollY, setScrollY] = useState(0);
+  const [, setScrollY] = useState(0);
   const [email, setEmail] = useState('');
 
   useEffect(() => {
@@ -29,7 +29,7 @@ export function HomePage() {
             <div className="w-10 h-10 bg-gradient-to-br from-green-400 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg shadow-green-500/50">
               <Sparkles size={24} className="text-white" />
             </div>
-            <span className="text-2xl font-black bg-gradient-to-r from-green-400 to-emerald-500 bg-clip-text text-transparent">paying-zee</span>
+            <span className="text-2xl font-black bg-gradient-to-r from-green-400 to-emerald-500 bg-clip-text text-transparent">SWIFTLINE</span>
           </div>
           <div className="hidden md:flex gap-4 items-center">
             <a href="#how" className="px-5 py-2.5 rounded-xl text-sm font-semibold text-gray-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 hover:border-green-400/50 backdrop-blur-md transition-all duration-300 hover:shadow-lg hover:shadow-green-500/20">How It Works</a>
@@ -45,7 +45,7 @@ export function HomePage() {
       {/* Animated Background */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-gradient-to-r from-green-500/20 to-emerald-500/20 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient-to-r from-blue-500/20 to-green-500/20 rounded-full blur-3xl" style={{animation: 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) 2s infinite'}}></div>
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient-to-r from-blue-500/20 to-green-500/20 rounded-full blur-3xl" style={{ animation: 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) 2s infinite' }}></div>
       </div>
 
       {/* Hero Section - Premium */}
@@ -68,7 +68,7 @@ export function HomePage() {
 
           {/* Sub Headline */}
           <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-2xl mx-auto leading-relaxed font-light">
-            Your money stays locked in escrow. Releases only when both sides are happy. 
+            Your money stays locked in escrow. Releases only when both sides are happy.
             <span className="text-green-400 font-semibold"> Zero scams. Zero stress.</span>
           </p>
 
@@ -210,7 +210,7 @@ export function HomePage() {
                     </li>
                   ))}
                 </ul>
-                <button 
+                <button
                   onClick={() => window.location.href = '/seller'}
                   className="w-full px-6 py-4 bg-gradient-to-r from-green-400 to-emerald-600 text-black rounded-xl font-bold hover:shadow-lg hover:shadow-green-500/50 transition-all duration-300 transform hover:scale-105"
                 >
@@ -289,8 +289,8 @@ export function HomePage() {
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 bg-gradient-to-br from-green-400 to-emerald-600 rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">A</div>
                 <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-lg p-4 max-w-xs">
-                  <p className="text-gray-300">paying-zee.com/link/KES14000</p>
-                  <p className="text-xs text-gray-500 mt-2">Your money is safe with paying-zee ✓</p>
+                  <p className="text-gray-300">swiftline.com/link/KES14000</p>
+                  <p className="text-xs text-gray-500 mt-2">Your money is safe with SWIFTLINE ✓</p>
                 </div>
               </div>
 
@@ -370,7 +370,7 @@ export function HomePage() {
           <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-md border border-white/20 rounded-2xl p-12 text-center">
             <h3 className="text-4xl font-bold text-white mb-4">Get Early Access</h3>
             <p className="text-gray-400 mb-8">Be first to get exclusive updates, tips & KES 500 bonus credit</p>
-            
+
             <form onSubmit={handleEmailSubmit} className="flex flex-col sm:flex-row gap-4 mb-6">
               <div className="flex-1 relative">
                 <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
@@ -390,7 +390,7 @@ export function HomePage() {
                 Claim Bonus →
               </button>
             </form>
-            
+
             <p className="text-xs text-gray-500">No spam. Unsubscribe anytime.</p>
           </div>
         </div>
@@ -399,7 +399,7 @@ export function HomePage() {
       {/* Final CTA - Premium */}
       <section className="relative py-40 px-6 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-green-500/30 via-emerald-500/30 to-teal-500/30 blur-3xl opacity-50"></div>
-        
+
         <div className="relative max-w-4xl mx-auto text-center z-10">
           <h2 className="text-6xl md:text-7xl font-black mb-8">
             <span className="text-white">Start </span>
@@ -410,14 +410,20 @@ export function HomePage() {
           <p className="text-xl text-gray-300 mb-12">No credit card. No sign-up hassles. Just pure security.</p>
 
           <div className="flex flex-col sm:flex-row gap-6 justify-center mb-8">
-            <button className="group relative px-12 py-6 rounded-xl text-lg font-bold overflow-hidden bg-gradient-to-r from-green-400 to-emerald-600 text-black shadow-2xl shadow-green-500/50 hover:shadow-green-500/80 transition-all duration-300 transform hover:scale-110 hover:-translate-y-2">
+            <button
+              onClick={() => window.location.href = '/buyer'}
+              className="group relative px-12 py-6 rounded-xl text-lg font-bold overflow-hidden bg-gradient-to-r from-green-400 to-emerald-600 text-black shadow-2xl shadow-green-500/50 hover:shadow-green-500/80 transition-all duration-300 transform hover:scale-110 hover:-translate-y-2"
+            >
               <span className="relative flex items-center justify-center gap-3">
                 I'm a Buyer
                 <ArrowRight size={24} className="group-hover:translate-x-2 transition-transform duration-300" />
               </span>
             </button>
 
-            <button className="group relative px-12 py-6 rounded-xl text-lg font-bold overflow-hidden bg-gradient-to-r from-blue-400 to-cyan-600 text-black shadow-2xl shadow-blue-500/50 hover:shadow-blue-500/80 transition-all duration-300 transform hover:scale-110 hover:-translate-y-2">
+            <button
+              onClick={() => window.location.href = '/seller'}
+              className="group relative px-12 py-6 rounded-xl text-lg font-bold overflow-hidden bg-gradient-to-r from-blue-400 to-cyan-600 text-black shadow-2xl shadow-blue-500/50 hover:shadow-blue-500/80 transition-all duration-300 transform hover:scale-110 hover:-translate-y-2"
+            >
               <span className="relative flex items-center justify-center gap-3">
                 I'm a Seller
                 <ArrowRight size={24} className="group-hover:translate-x-2 transition-transform duration-300" />
@@ -438,10 +444,10 @@ export function HomePage() {
                 <div className="w-8 h-8 bg-gradient-to-br from-green-400 to-emerald-600 rounded-lg flex items-center justify-center shadow-lg shadow-green-500/50">
                   <Sparkles size={20} className="text-white" />
                 </div>
-                <span className="text-xl font-black bg-gradient-to-r from-green-400 to-emerald-500 bg-clip-text text-transparent">paying-zee</span>
+                <span className="text-xl font-black bg-gradient-to-r from-green-400 to-emerald-500 bg-clip-text text-transparent">SWIFTLINE</span>
               </div>
               <p className="text-gray-400 text-sm">Safe. Fast. Secure escrow for social commerce.</p>
-              <p className="text-gray-500 text-xs mt-4">© 2025 Paying-zee. All rights reserved. 🇰🇪</p>
+              <p className="text-gray-500 text-xs mt-4">© 2025 SWIFTLINE. All rights reserved. 🇰🇪</p>
             </div>
             <div>
               <h4 className="text-white font-bold mb-4">Product</h4>
@@ -484,7 +490,7 @@ export function HomePage() {
                 <div className="w-8 h-8 bg-gradient-to-br from-green-400 to-emerald-600 rounded-lg flex items-center justify-center group-hover:shadow-lg group-hover:shadow-green-500/50 transition-all">
                   <Mail size={16} className="text-white" />
                 </div>
-                <span className="text-gray-300 group-hover:text-white transition-colors font-medium">support@paying-zee.com</span>
+                <span className="text-gray-300 group-hover:text-white transition-colors font-medium">support@swiftline.com</span>
               </a>
               <a href="tel:+254701234567" className="group flex items-center gap-3 px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-green-400/50 backdrop-blur-md transition-all duration-300">
                 <div className="w-8 h-8 bg-gradient-to-br from-green-400 to-emerald-600 rounded-lg flex items-center justify-center group-hover:shadow-lg group-hover:shadow-green-500/50 transition-all">

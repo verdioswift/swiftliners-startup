@@ -97,7 +97,7 @@ export function PaymentPage() {
           Payment for {data.product_name ?? "item"}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Secure escrow via Paying-zee.
+          Secure escrow via SWIFTLINE.
         </p>
       </header>
 
