@@ -72,7 +72,7 @@ const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'md' }) => {
   return (
     <span
       className={`
-        inline-flex items-center font-semibold rounded-full border shadow-sm
+        inline-flex items-center font-semibold rounded-null-full border shadow-sm
         transition-all duration-200 hover:shadow-md
         ${config.colors}
         ${sizeClasses[size]}

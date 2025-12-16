@@ -25,11 +25,11 @@ interface WithdrawalModalProps {
   paymentMethods?: PaymentMethod[];
 }
 
-export function WithdrawalModal({ 
-  isOpen, 
-  onClose, 
+export function WithdrawalModal({
+  isOpen,
+  onClose,
   availableBalance = 0,
-  paymentMethods: externalPaymentMethods 
+  paymentMethods: externalPaymentMethods
 }: WithdrawalModalProps) {
   const [step, setStep] = useState(1);
   const [selectedMethod, setSelectedMethod] = useState<PaymentMethod | null>(null);
@@ -48,20 +48,20 @@ export function WithdrawalModal({
 
   const calculateFees = (amount: number, method: PaymentMethod | null) => {
     if (!method || !amount) return { platformFee: 0, methodFee: 0, totalFees: 0, netAmount: 0 };
-    
+
     const platformFeePercentage = 0.02;
     const platformFee = Math.round(amount * platformFeePercentage);
-    
+
     let methodFee = 0;
     if (method.feeType === 'percentage') {
       methodFee = Math.round(amount * (method.fee / 100));
     } else {
       methodFee = method.fee;
     }
-    
+
     const totalFees = platformFee + methodFee;
     const netAmount = amount - totalFees;
-    
+
     return {
       platformFee,
       methodFee,
@@ -109,11 +109,11 @@ export function WithdrawalModal({
     }
 
     setProcessing(true);
-    
+
     try {
       // TODO: Replace with actual API call
       await new Promise(resolve => setTimeout(resolve, 2000));
-      
+
       handleClose();
       alert(`✅ Withdrawal processed successfully!\n\nAmount: KES ${calculateFees(parseFloat(String(withdrawalAmount)), selectedMethod).netAmount.toLocaleString()}\nMethod: ${selectedMethod?.name}\nReference: WD-${Date.now()}`);
     } catch (error) {
@@ -395,7 +395,7 @@ export function WithdrawalModal({
               </div>
               <button
                 onClick={handleClose}
-                className="w-10 h-10 rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200 flex items-center justify-center transition"
+                className="w-10 h-10 rounded-null-full bg-gray-100 text-gray-500 hover:bg-gray-200 flex items-center justify-center transition"
               >
                 <X size={20} />
               </button>
