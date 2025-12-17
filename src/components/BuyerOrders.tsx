@@ -61,16 +61,16 @@ export function BuyerOrders() {
                     <p className="text-gray-500 text-sm">Track and manage your purchases</p>
                 </div>
 
-                <div className="flex bg-gray-100 p-1 rounded-lg">
+                <div className="flex bg-gray-100 p-1 rounded-null-lg">
                     <button
                         onClick={() => setActiveTab('active')}
-                        className={`px-4 py-2 rounded-md text-sm font-semibold transition ${activeTab === 'active' ? 'bg-white shadow text-green-700' : 'text-gray-500 hover:text-gray-700'}`}
+                        className={`px-4 py-2 rounded-null-md text-sm font-semibold transition ${activeTab === 'active' ? 'bg-white shadow text-green-700' : 'text-gray-500 hover:text-gray-700'}`}
                     >
                         Active Orders
                     </button>
                     <button
                         onClick={() => setActiveTab('completed')}
-                        className={`px-4 py-2 rounded-md text-sm font-semibold transition ${activeTab === 'completed' ? 'bg-white shadow text-green-700' : 'text-gray-500 hover:text-gray-700'}`}
+                        className={`px-4 py-2 rounded-null-md text-sm font-semibold transition ${activeTab === 'completed' ? 'bg-white shadow text-green-700' : 'text-gray-500 hover:text-gray-700'}`}
                     >
                         Past Orders
                     </button>
@@ -84,10 +84,10 @@ export function BuyerOrders() {
                     <input
                         type="text"
                         placeholder="Search by Item Name or Order ID..."
-                        className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-green-500 transition"
+                        className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-null-xl focus:outline-none focus:border-green-500 transition"
                     />
                 </div>
-                <button className="px-5 border border-gray-200 rounded-xl hover:bg-gray-50 transition flex items-center gap-2 font-medium text-gray-700">
+                <button className="px-5 border border-gray-200 rounded-null-xl hover:bg-gray-50 transition flex items-center gap-2 font-medium text-gray-700">
                     <Filter size={18} />
                     Filters
                 </button>
@@ -96,17 +96,17 @@ export function BuyerOrders() {
             {/* Orders List */}
             <div className="space-y-4">
                 {filteredOrders.length === 0 ? (
-                    <div className="text-center py-12 bg-white rounded-xl border border-gray-100">
+                    <div className="text-center py-12 bg-white rounded-null-xl border border-gray-100">
                         <ShoppingBag className="w-16 h-16 text-gray-200 mx-auto mb-4" />
                         <h3 className="text-lg font-bold text-gray-900">No {activeTab} orders found</h3>
                         <p className="text-gray-500">Your order history is empty for this category.</p>
                     </div>
                 ) : (
                     filteredOrders.map(order => (
-                        <div key={order.id} className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition group">
+                        <div key={order.id} className="bg-white border border-gray-200 rounded-null-xl p-6 hover:shadow-md transition group">
                             <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
                                 <div className="flex gap-4 items-center">
-                                    <div className="w-16 h-16 bg-gray-50 rounded-xl flex items-center justify-center text-3xl shadow-inner">
+                                    <div className="w-16 h-16 bg-gray-50 rounded-null-xl flex items-center justify-center text-3xl shadow-inner">
                                         {order.image}
                                     </div>
                                     <div>
@@ -129,15 +129,15 @@ export function BuyerOrders() {
 
                             <div className="mt-6 pt-4 border-t border-gray-100 flex justify-end gap-3">
                                 {order.status === 'shipped' && (
-                                    <button className="px-4 py-2 bg-green-600 text-white rounded-lg text-sm font-bold hover:bg-green-700 transition flex items-center gap-2">
+                                    <button className="px-4 py-2 bg-green-600 text-white rounded-null-lg text-sm font-bold hover:bg-green-700 transition flex items-center gap-2">
                                         <CheckCircle size={16} /> Confirm Receipt
                                     </button>
                                 )}
-                                <button className="px-4 py-2 border border-gray-200 rounded-lg text-sm font-semibold hover:bg-gray-50 transition">
+                                <button className="px-4 py-2 border border-gray-200 rounded-null-lg text-sm font-semibold hover:bg-gray-50 transition">
                                     View Details
                                 </button>
                                 {order.status === 'shipped' && (
-                                    <button className="px-4 py-2 border border-gray-200 text-blue-600 rounded-lg text-sm font-semibold hover:bg-blue-50 transition flex items-center gap-2">
+                                    <button className="px-4 py-2 border border-gray-200 text-blue-600 rounded-null-lg text-sm font-semibold hover:bg-blue-50 transition flex items-center gap-2">
                                         <Package size={16} /> Track
                                     </button>
                                 )}

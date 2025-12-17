@@ -10,8 +10,8 @@ export function BuyerSupport() {
 
             {/* Quick Contact Options */}
             <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-blue-50 border border-blue-100 p-6 rounded-2xl text-center hover:shadow-lg transition cursor-pointer group">
-                    <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                <div className="bg-blue-50 border border-blue-100 p-6 rounded-null-2xl text-center hover:shadow-lg transition cursor-pointer group">
+                    <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-null-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
                         <MessageSquare size={24} />
                     </div>
                     <h3 className="font-bold text-lg mb-2">Live Chat</h3>
@@ -19,8 +19,8 @@ export function BuyerSupport() {
                     <button className="text-blue-700 font-bold text-sm">Start Chat →</button>
                 </div>
 
-                <div className="bg-green-50 border border-green-100 p-6 rounded-2xl text-center hover:shadow-lg transition cursor-pointer group">
-                    <div className="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                <div className="bg-green-50 border border-green-100 p-6 rounded-null-2xl text-center hover:shadow-lg transition cursor-pointer group">
+                    <div className="w-12 h-12 bg-green-100 text-green-600 rounded-null-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
                         <Mail size={24} />
                     </div>
                     <h3 className="font-bold text-lg mb-2">Email Us</h3>
@@ -28,8 +28,8 @@ export function BuyerSupport() {
                     <button className="text-green-700 font-bold text-sm">Send Email →</button>
                 </div>
 
-                <div className="bg-orange-50 border border-orange-100 p-6 rounded-2xl text-center hover:shadow-lg transition cursor-pointer group">
-                    <div className="w-12 h-12 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                <div className="bg-orange-50 border border-orange-100 p-6 rounded-null-2xl text-center hover:shadow-lg transition cursor-pointer group">
+                    <div className="w-12 h-12 bg-orange-100 text-orange-600 rounded-null-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
                         <Phone size={24} />
                     </div>
                     <h3 className="font-bold text-lg mb-2">Phone Support</h3>
@@ -39,7 +39,7 @@ export function BuyerSupport() {
             </div>
 
             {/* FAQ Section */}
-            <div className="bg-white rounded-2xl border border-gray-200 p-8">
+            <div className="bg-white rounded-null-2xl border border-gray-200 p-8">
                 <h3 className="text-xl font-bold mb-6">Frequently Asked Questions</h3>
 
                 <div className="space-y-4">

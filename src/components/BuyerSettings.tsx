@@ -8,8 +8,8 @@ export function BuyerSettings() {
             <div className="grid md:grid-cols-3 gap-8">
                 {/* Profile Card */}
                 <div className="md:col-span-1">
-                    <div className="bg-white rounded-xl border border-gray-200 p-6 text-center">
-                        <div className="w-24 h-24 bg-gradient-to-br from-green-100 to-green-50 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">
+                    <div className="bg-white rounded-null-xl border border-gray-200 p-6 text-center">
+                        <div className="w-24 h-24 bg-gradient-to-br from-green-100 to-green-50 rounded-null-full mx-auto mb-4 flex items-center justify-center text-3xl">
                             JD
                         </div>
                         <h3 className="font-bold text-lg">John Doe</h3>
@@ -21,7 +21,7 @@ export function BuyerSettings() {
                 {/* Form Sections */}
                 <div className="md:col-span-2 space-y-6">
                     {/* Personal Info */}
-                    <div className="bg-white rounded-xl border border-gray-200 p-6">
+                    <div className="bg-white rounded-null-xl border border-gray-200 p-6">
                         <div className="flex items-center gap-3 mb-6">
                             <User className="text-green-600" size={20} />
                             <h3 className="font-bold text-lg">Personal Information</h3>
@@ -31,26 +31,26 @@ export function BuyerSettings() {
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
                                     <label className="block text-sm font-medium text-gray-700 mb-1">First Name</label>
-                                    <input type="text" defaultValue="John" className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-green-500" />
+                                    <input type="text" defaultValue="John" className="w-full px-4 py-2 border border-gray-200 rounded-null-lg focus:outline-none focus:border-green-500" />
                                 </div>
                                 <div>
                                     <label className="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
-                                    <input type="text" defaultValue="Doe" className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-green-500" />
+                                    <input type="text" defaultValue="Doe" className="w-full px-4 py-2 border border-gray-200 rounded-null-lg focus:outline-none focus:border-green-500" />
                                 </div>
                             </div>
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
-                                <input type="email" defaultValue="john.doe@example.com" className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-green-500" />
+                                <input type="email" defaultValue="john.doe@example.com" className="w-full px-4 py-2 border border-gray-200 rounded-null-lg focus:outline-none focus:border-green-500" />
                             </div>
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number (M-Pesa)</label>
-                                <input type="tel" defaultValue="+254 7XX XXX XXX" className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-green-500" />
+                                <input type="tel" defaultValue="+254 7XX XXX XXX" className="w-full px-4 py-2 border border-gray-200 rounded-null-lg focus:outline-none focus:border-green-500" />
                             </div>
                         </div>
                     </div>
 
                     {/* Notifications */}
-                    <div className="bg-white rounded-xl border border-gray-200 p-6">
+                    <div className="bg-white rounded-null-xl border border-gray-200 p-6">
                         <div className="flex items-center gap-3 mb-6">
                             <Bell className="text-green-600" size={20} />
                             <h3 className="font-bold text-lg">Notifications</h3>
@@ -62,7 +62,7 @@ export function BuyerSettings() {
                                     <span className="text-gray-700">{item}</span>
                                     <label className="relative inline-flex items-center cursor-pointer">
                                         <input type="checkbox" defaultChecked className="sr-only peer" />
-                                        <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
+                                        <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 rounded-null-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-null-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
                                     </label>
                                 </div>
                             ))}
@@ -70,7 +70,7 @@ export function BuyerSettings() {
                     </div>
 
                     {/* Security */}
-                    <div className="bg-white rounded-xl border border-gray-200 p-6">
+                    <div className="bg-white rounded-null-xl border border-gray-200 p-6">
                         <div className="flex items-center gap-3 mb-6">
                             <Shield className="text-green-600" size={20} />
                             <h3 className="font-bold text-lg">Security</h3>
@@ -81,7 +81,7 @@ export function BuyerSettings() {
                     </div>
 
                     <div className="flex justify-end pt-4">
-                        <button className="px-6 py-3 bg-gray-900 text-white rounded-xl font-bold hover:bg-black transition flex items-center gap-2">
+                        <button className="px-6 py-3 bg-gray-900 text-white rounded-null-xl font-bold hover:bg-black transition flex items-center gap-2">
                             <Save size={18} /> Save Changes
                         </button>
                     </div>

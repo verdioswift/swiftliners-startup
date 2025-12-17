@@ -66,7 +66,7 @@ export function DisputesManagement() {
 
   const sendMessage = () => {
     if (!newMessage.trim()) return;
-    
+
     const message: Message = {
       id: Date.now(),
       text: newMessage,
@@ -74,7 +74,7 @@ export function DisputesManagement() {
       timestamp: new Date(),
       read: false
     };
-    
+
     setMessages([...messages, message]);
     setNewMessage('');
   };
@@ -119,7 +119,7 @@ export function DisputesManagement() {
     const diff = deadline.getTime() - now.getTime();
     const hours = Math.floor(diff / (1000 * 60 * 60));
     const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-    
+
     if (hours < 0) return 'Expired';
     if (hours < 24) return `${hours}h ${minutes}m remaining`;
     return `${Math.floor(hours / 24)} days remaining`;
@@ -153,9 +153,9 @@ export function DisputesManagement() {
           <h1 className="text-2xl font-bold text-gray-900">⚠️ Dispute Management</h1>
           <p className="text-gray-600">Manage and resolve order disputes</p>
         </div>
-        <button 
+        <button
           onClick={() => alert('Dispute Help:\n\n1. Review dispute details\n2. Upload evidence\n3. Communicate with admin\n4. Track resolution status')}
-          className="flex items-center gap-2 px-4 py-2 bg-gray-100 border-2 border-gray-200 rounded-lg font-semibold text-sm hover:bg-gray-200 transition"
+          className="flex items-center gap-2 px-4 py-2 bg-gray-100 border-2 border-gray-200 rounded-null-lg font-semibold text-sm hover:bg-gray-200 transition"
         >
           <HelpCircle size={16} />
           Help Guide
@@ -164,28 +164,28 @@ export function DisputesManagement() {
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-gradient-to-br from-red-500 to-red-600 rounded-xl p-6 text-white cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1">
+        <div className="bg-gradient-to-br from-red-500 to-red-600 rounded-null-xl p-6 text-white cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1">
           <div className="text-4xl mb-3">🚨</div>
           <div className="text-4xl font-bold mb-1">{disputes.filter(d => d.status === 'open').length}</div>
           <div className="font-semibold opacity-90">Open Disputes</div>
           <div className="text-sm opacity-80">Require action</div>
         </div>
 
-        <div className="bg-gradient-to-br from-yellow-500 to-amber-600 rounded-xl p-6 text-white cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1">
+        <div className="bg-gradient-to-br from-yellow-500 to-amber-600 rounded-null-xl p-6 text-white cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1">
           <div className="text-4xl mb-3">⏳</div>
           <div className="text-4xl font-bold mb-1">{disputes.filter(d => d.status === 'under_review').length}</div>
           <div className="font-semibold opacity-90">Under Review</div>
           <div className="text-sm opacity-80">Admin reviewing</div>
         </div>
 
-        <div className="bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl p-6 text-white cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1">
+        <div className="bg-gradient-to-br from-green-500 to-emerald-600 rounded-null-xl p-6 text-white cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1">
           <div className="text-4xl mb-3">✅</div>
           <div className="text-4xl font-bold mb-1">{disputes.filter(d => d.status === 'resolved').length}</div>
           <div className="font-semibold opacity-90">Resolved</div>
           <div className="text-sm opacity-80">Last 30 days</div>
         </div>
 
-        <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-6 text-white cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1">
+        <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-null-xl p-6 text-white cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1">
           <div className="text-4xl mb-3">📊</div>
           <div className="text-4xl font-bold mb-1">
             {disputes.length > 0 ? Math.round((disputes.filter(d => d.wonByYou).length / disputes.length) * 100) : 0}%
@@ -201,15 +201,14 @@ export function DisputesManagement() {
           <button
             key={f}
             onClick={() => setFilter(f)}
-            className={`px-4 py-2 font-semibold whitespace-nowrap flex items-center gap-2 border-b-3 transition ${
-              filter === f 
-                ? 'text-blue-600 border-b-2 border-blue-600' 
+            className={`px-4 py-2 font-semibold whitespace-nowrap flex items-center gap-2 border-b-3 transition ${filter === f
+                ? 'text-blue-600 border-b-2 border-blue-600'
                 : 'text-gray-500 border-b-2 border-transparent hover:text-gray-700'
-            }`}
+              }`}
           >
             {f.replace('_', ' ').toUpperCase()}
             {f !== 'all' && (
-              <span className="bg-blue-600 text-white px-2 py-0.5 rounded-full text-xs font-semibold">
+              <span className="bg-blue-600 text-white px-2 py-0.5 rounded-null-full text-xs font-semibold">
                 {disputes.filter(d => d.status === f).length}
               </span>
             )}
@@ -219,7 +218,7 @@ export function DisputesManagement() {
 
       {/* Main Content */}
       {disputes.length === 0 ? (
-        <div className="text-center py-16 bg-white rounded-xl shadow-sm">
+        <div className="text-center py-16 bg-white rounded-null-xl shadow-sm">
           <div className="text-6xl mb-6">🎉</div>
           <h3 className="text-xl font-bold text-gray-900 mb-2">No Active Disputes</h3>
           <p className="text-gray-600 mb-6 max-w-md mx-auto">
@@ -233,9 +232,9 @@ export function DisputesManagement() {
           {activeView === 'list' && (
             <div className="space-y-4">
               {filteredDisputes.map(dispute => (
-                <div 
-                  key={dispute.id} 
-                  className="bg-white rounded-xl border border-gray-200 p-6 cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1"
+                <div
+                  key={dispute.id}
+                  className="bg-white rounded-null-xl border border-gray-200 p-6 cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1"
                   onClick={() => {
                     setSelectedDispute(dispute);
                     setActiveView('detail');
@@ -246,7 +245,7 @@ export function DisputesManagement() {
                       <div className="font-bold text-lg">🚨 Dispute #{dispute.id}</div>
                       <div className="text-gray-600 text-sm">Order #{dispute.orderId}</div>
                     </div>
-                    <span className={`px-3 py-1 rounded-full text-xs font-semibold border ${getStatusStyles(dispute.status)}`}>
+                    <span className={`px-3 py-1 rounded-null-full text-xs font-semibold border ${getStatusStyles(dispute.status)}`}>
                       {dispute.status.replace('_', ' ').toUpperCase()}
                     </span>
                   </div>
@@ -259,15 +258,15 @@ export function DisputesManagement() {
                   </div>
 
                   {dispute.status === 'open' && (
-                    <div className="flex items-center gap-2 bg-red-50 text-red-700 px-4 py-2 rounded-lg mb-4">
+                    <div className="flex items-center gap-2 bg-red-50 text-red-700 px-4 py-2 rounded-null-lg mb-4">
                       <span>⏰</span>
                       <span className="font-semibold">{getTimeRemaining(dispute.deadline)} to respond</span>
                     </div>
                   )}
 
                   <div className="flex gap-2">
-                    <button 
-                      className="flex-1 bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition"
+                    <button
+                      className="flex-1 bg-blue-600 text-white py-2 rounded-null-lg font-semibold hover:bg-blue-700 transition"
                       onClick={(e) => {
                         e.stopPropagation();
                         setSelectedDispute(dispute);
@@ -277,8 +276,8 @@ export function DisputesManagement() {
                       View Details
                     </button>
                     {dispute.status === 'open' && (
-                      <button 
-                        className="flex-1 bg-gray-100 text-gray-700 py-2 rounded-lg font-semibold hover:bg-gray-200 transition border border-gray-300"
+                      <button
+                        className="flex-1 bg-gray-100 text-gray-700 py-2 rounded-null-lg font-semibold hover:bg-gray-200 transition border border-gray-300"
                         onClick={(e) => {
                           e.stopPropagation();
                           setSelectedDispute(dispute);
@@ -296,7 +295,7 @@ export function DisputesManagement() {
 
           {activeView === 'detail' && selectedDispute && (
             <div className="space-y-6">
-              <button 
+              <button
                 onClick={() => setActiveView('list')}
                 className="flex items-center gap-2 text-gray-600 hover:text-gray-900 font-semibold"
               >
@@ -304,13 +303,13 @@ export function DisputesManagement() {
                 Back to Disputes
               </button>
 
-              <div className="bg-white rounded-xl p-6 shadow-sm">
+              <div className="bg-white rounded-null-xl p-6 shadow-sm">
                 <div className="flex justify-between items-start mb-6 flex-wrap gap-4">
                   <div>
                     <h2 className="text-xl font-bold">Dispute #{selectedDispute.id}</h2>
                     <p className="text-gray-600">Order #{selectedDispute.orderId}</p>
                   </div>
-                  <span className={`px-4 py-2 rounded-full font-semibold border ${getStatusStyles(selectedDispute.status)}`}>
+                  <span className={`px-4 py-2 rounded-null-full font-semibold border ${getStatusStyles(selectedDispute.status)}`}>
                     {selectedDispute.status.replace('_', ' ').toUpperCase()}
                   </span>
                 </div>
@@ -320,8 +319,8 @@ export function DisputesManagement() {
                   <h3 className="text-lg font-bold mb-4">📅 Dispute Timeline</h3>
                   <div className="relative pl-8 space-y-6">
                     <div className="relative">
-                      <div className="absolute -left-8 w-5 h-5 bg-red-500 rounded-full border-3 border-white"></div>
-                      <div className="bg-gray-50 p-4 rounded-lg">
+                      <div className="absolute -left-8 w-5 h-5 bg-red-500 rounded-null-full border-3 border-white"></div>
+                      <div className="bg-gray-50 p-4 rounded-null-lg">
                         <div className="text-xs text-gray-500 font-semibold mb-1">{formatDate(selectedDispute.openedAt)}</div>
                         <div className="font-bold">🚨 Dispute opened by buyer</div>
                         <p className="text-gray-600 text-sm">Reason: "{selectedDispute.reason}"</p>
@@ -330,8 +329,8 @@ export function DisputesManagement() {
 
                     {uploadedFiles.length > 0 && (
                       <div className="relative">
-                        <div className="absolute -left-8 w-5 h-5 bg-blue-500 rounded-full border-3 border-white"></div>
-                        <div className="bg-gray-50 p-4 rounded-lg">
+                        <div className="absolute -left-8 w-5 h-5 bg-blue-500 rounded-null-full border-3 border-white"></div>
+                        <div className="bg-gray-50 p-4 rounded-null-lg">
                           <div className="text-xs text-gray-500 font-semibold mb-1">{formatDate(new Date())}</div>
                           <div className="font-bold">📎 Evidence uploaded</div>
                           <p className="text-gray-600 text-sm">{uploadedFiles.length} file(s) submitted</p>
@@ -340,8 +339,8 @@ export function DisputesManagement() {
                     )}
 
                     <div className="relative">
-                      <div className="absolute -left-8 w-5 h-5 bg-yellow-500 rounded-full border-3 border-white"></div>
-                      <div className="bg-gray-50 p-4 rounded-lg">
+                      <div className="absolute -left-8 w-5 h-5 bg-yellow-500 rounded-null-full border-3 border-white"></div>
+                      <div className="bg-gray-50 p-4 rounded-null-lg">
                         <div className="text-xs text-gray-500 font-semibold mb-1">Pending</div>
                         <div className="font-bold">👤 Your response</div>
                         <p className="text-gray-600 text-sm">Deadline: {formatDate(selectedDispute.deadline)}</p>
@@ -349,8 +348,8 @@ export function DisputesManagement() {
                     </div>
 
                     <div className="relative">
-                      <div className="absolute -left-8 w-5 h-5 bg-gray-400 rounded-full border-3 border-white"></div>
-                      <div className="bg-gray-50 p-4 rounded-lg">
+                      <div className="absolute -left-8 w-5 h-5 bg-gray-400 rounded-null-full border-3 border-white"></div>
+                      <div className="bg-gray-50 p-4 rounded-null-lg">
                         <div className="text-xs text-gray-500 font-semibold mb-1">Expected</div>
                         <div className="font-bold">⚖️ Admin review</div>
                         <p className="text-gray-600 text-sm">Decision within 24-48 hours after submission</p>
@@ -364,16 +363,16 @@ export function DisputesManagement() {
                   <h3 className="text-lg font-bold mb-4">📸 Buyer's Evidence</h3>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-2">
                     {selectedDispute.buyerEvidence.map((evidence, idx) => (
-                      <div key={idx} className="relative aspect-square rounded-lg overflow-hidden border-2 border-gray-200 bg-gray-50 group">
+                      <div key={idx} className="relative aspect-square rounded-null-lg overflow-hidden border-2 border-gray-200 bg-gray-50 group">
                         {evidence.type === 'image' ? (
                           <img src={evidence.url} alt={`Evidence ${idx + 1}`} className="w-full h-full object-cover" />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-4xl">📄</div>
                         )}
                         <div className="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
-                          <button 
+                          <button
                             onClick={() => window.open(evidence.url, '_blank')}
-                            className="flex items-center gap-2 bg-white px-4 py-2 rounded-lg font-semibold text-sm"
+                            className="flex items-center gap-2 bg-white px-4 py-2 rounded-null-lg font-semibold text-sm"
                           >
                             <Eye size={16} />
                             View
@@ -391,7 +390,7 @@ export function DisputesManagement() {
                     <h3 className="text-lg font-bold mb-4">🛡️ Your Evidence</h3>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                       {uploadedFiles.map(file => (
-                        <div key={file.id} className="relative aspect-square rounded-lg overflow-hidden border-2 border-gray-200 bg-gray-50">
+                        <div key={file.id} className="relative aspect-square rounded-null-lg overflow-hidden border-2 border-gray-200 bg-gray-50">
                           {file.type.startsWith('image/') ? (
                             <img src={file.url} alt={file.name} className="w-full h-full object-cover" />
                           ) : file.type.startsWith('video/') ? (
@@ -411,28 +410,28 @@ export function DisputesManagement() {
 
                 {/* Action Buttons */}
                 <div className="flex flex-wrap gap-3 pt-6 border-t border-gray-200">
-                  <button 
+                  <button
                     onClick={() => setActiveView('upload')}
-                    className="flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
+                    className="flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-null-lg font-semibold hover:bg-blue-700 transition"
                   >
                     <Upload size={18} />
                     {uploadedFiles.length > 0 ? 'Add More Evidence' : 'Upload Evidence'}
                   </button>
-                  <button 
+                  <button
                     onClick={() => setActiveView('communicate')}
-                    className="flex items-center gap-2 bg-gray-100 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-200 transition border border-gray-300"
+                    className="flex items-center gap-2 bg-gray-100 text-gray-700 px-6 py-3 rounded-null-lg font-semibold hover:bg-gray-200 transition border border-gray-300"
                   >
                     💬 Message Admin
                   </button>
                   {selectedDispute.status === 'open' && (
-                    <button 
+                    <button
                       onClick={() => {
                         if (window.confirm('Are you sure you want to accept the refund? This cannot be undone.')) {
                           alert('Refund accepted. Funds will be returned to buyer.');
                           setActiveView('list');
                         }
                       }}
-                      className="flex items-center gap-2 bg-red-100 text-red-700 px-6 py-3 rounded-lg font-semibold hover:bg-red-200 transition border border-red-300"
+                      className="flex items-center gap-2 bg-red-100 text-red-700 px-6 py-3 rounded-null-lg font-semibold hover:bg-red-200 transition border border-red-300"
                     >
                       ✓ Accept Refund
                     </button>
@@ -444,7 +443,7 @@ export function DisputesManagement() {
 
           {activeView === 'upload' && selectedDispute && (
             <div className="space-y-6">
-              <button 
+              <button
                 onClick={() => setActiveView('detail')}
                 className="flex items-center gap-2 text-gray-600 hover:text-gray-900 font-semibold"
               >
@@ -452,7 +451,7 @@ export function DisputesManagement() {
                 Back to Details
               </button>
 
-              <div className="bg-white rounded-xl p-6 shadow-sm">
+              <div className="bg-white rounded-null-xl p-6 shadow-sm">
                 <div className="mb-6 pb-6 border-b border-gray-200">
                   <h2 className="text-xl font-bold mb-2">🛡️ Upload Evidence</h2>
                   <p className="text-gray-600">Provide proof to support your case. Upload clear, timestamped evidence.</p>
@@ -460,14 +459,14 @@ export function DisputesManagement() {
 
                 <div className="space-y-6">
                   {/* Delivery Proof */}
-                  <div className="border-2 border-gray-200 rounded-xl p-6">
+                  <div className="border-2 border-gray-200 rounded-null-xl p-6">
                     <div className="mb-4">
                       <h3 className="font-bold text-lg mb-1">📦 Proof of Delivery</h3>
                       <p className="text-gray-600 text-sm">Courier receipts, tracking screenshots, delivery confirmation</p>
                     </div>
-                    <div 
+                    <div
                       onClick={() => createFileInput('delivery', 'image/*,application/pdf')}
-                      className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer hover:border-blue-400 hover:bg-blue-50/50 transition bg-gray-50"
+                      className="border-2 border-dashed border-gray-300 rounded-null-lg p-8 text-center cursor-pointer hover:border-blue-400 hover:bg-blue-50/50 transition bg-gray-50"
                     >
                       <div className="text-4xl mb-3">📷</div>
                       <div className="font-semibold text-gray-900">Click to upload or drag files here</div>
@@ -476,7 +475,7 @@ export function DisputesManagement() {
                     {uploadedFiles.filter(f => f.category === 'delivery').length > 0 && (
                       <div className="mt-4 space-y-2">
                         {uploadedFiles.filter(f => f.category === 'delivery').map(file => (
-                          <div key={file.id} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div key={file.id} className="flex justify-between items-center p-3 bg-gray-50 rounded-null-lg border border-gray-200">
                             <div className="flex items-center gap-3">
                               <span className="text-2xl">{file.type.startsWith('image/') ? '🖼️' : '📄'}</span>
                               <div>
@@ -484,9 +483,9 @@ export function DisputesManagement() {
                                 <div className="text-xs text-gray-500">{formatFileSize(file.size)}</div>
                               </div>
                             </div>
-                            <button 
+                            <button
                               onClick={() => removeFile(file.id)}
-                              className="w-8 h-8 flex items-center justify-center bg-red-100 text-red-500 rounded-full hover:bg-red-200 transition"
+                              className="w-8 h-8 flex items-center justify-center bg-red-100 text-red-500 rounded-null-full hover:bg-red-200 transition"
                             >
                               <X size={16} />
                             </button>
@@ -497,14 +496,14 @@ export function DisputesManagement() {
                   </div>
 
                   {/* Product Condition */}
-                  <div className="border-2 border-gray-200 rounded-xl p-6">
+                  <div className="border-2 border-gray-200 rounded-null-xl p-6">
                     <div className="mb-4">
                       <h3 className="font-bold text-lg mb-1">📸 Product Condition Photos</h3>
                       <p className="text-gray-600 text-sm">Photos showing product was undamaged before shipping</p>
                     </div>
-                    <div 
+                    <div
                       onClick={() => createFileInput('condition', 'image/*')}
-                      className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer hover:border-blue-400 hover:bg-blue-50/50 transition bg-gray-50"
+                      className="border-2 border-dashed border-gray-300 rounded-null-lg p-8 text-center cursor-pointer hover:border-blue-400 hover:bg-blue-50/50 transition bg-gray-50"
                     >
                       <div className="text-4xl mb-3">📷</div>
                       <div className="font-semibold text-gray-900">Click to upload photos</div>
@@ -513,7 +512,7 @@ export function DisputesManagement() {
                     {uploadedFiles.filter(f => f.category === 'condition').length > 0 && (
                       <div className="mt-4 space-y-2">
                         {uploadedFiles.filter(f => f.category === 'condition').map(file => (
-                          <div key={file.id} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div key={file.id} className="flex justify-between items-center p-3 bg-gray-50 rounded-null-lg border border-gray-200">
                             <div className="flex items-center gap-3">
                               <span className="text-2xl">🖼️</span>
                               <div>
@@ -521,9 +520,9 @@ export function DisputesManagement() {
                                 <div className="text-xs text-gray-500">{formatFileSize(file.size)}</div>
                               </div>
                             </div>
-                            <button 
+                            <button
                               onClick={() => removeFile(file.id)}
-                              className="w-8 h-8 flex items-center justify-center bg-red-100 text-red-500 rounded-full hover:bg-red-200 transition"
+                              className="w-8 h-8 flex items-center justify-center bg-red-100 text-red-500 rounded-null-full hover:bg-red-200 transition"
                             >
                               <X size={16} />
                             </button>
@@ -534,14 +533,14 @@ export function DisputesManagement() {
                   </div>
 
                   {/* Packing Video */}
-                  <div className="border-2 border-gray-200 rounded-xl p-6">
+                  <div className="border-2 border-gray-200 rounded-null-xl p-6">
                     <div className="mb-4">
                       <h3 className="font-bold text-lg mb-1">🎥 Packing/Handling Video (Optional)</h3>
                       <p className="text-gray-600 text-sm">Video showing careful packing process</p>
                     </div>
-                    <div 
+                    <div
                       onClick={() => createFileInput('video', 'video/*')}
-                      className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer hover:border-blue-400 hover:bg-blue-50/50 transition bg-gray-50"
+                      className="border-2 border-dashed border-gray-300 rounded-null-lg p-8 text-center cursor-pointer hover:border-blue-400 hover:bg-blue-50/50 transition bg-gray-50"
                     >
                       <div className="text-4xl mb-3">🎥</div>
                       <div className="font-semibold text-gray-900">Click to upload video</div>
@@ -550,7 +549,7 @@ export function DisputesManagement() {
                     {uploadedFiles.filter(f => f.category === 'video').length > 0 && (
                       <div className="mt-4 space-y-2">
                         {uploadedFiles.filter(f => f.category === 'video').map(file => (
-                          <div key={file.id} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div key={file.id} className="flex justify-between items-center p-3 bg-gray-50 rounded-null-lg border border-gray-200">
                             <div className="flex items-center gap-3">
                               <span className="text-2xl">🎬</span>
                               <div>
@@ -558,9 +557,9 @@ export function DisputesManagement() {
                                 <div className="text-xs text-gray-500">{formatFileSize(file.size)}</div>
                               </div>
                             </div>
-                            <button 
+                            <button
                               onClick={() => removeFile(file.id)}
-                              className="w-8 h-8 flex items-center justify-center bg-red-100 text-red-500 rounded-full hover:bg-red-200 transition"
+                              className="w-8 h-8 flex items-center justify-center bg-red-100 text-red-500 rounded-null-full hover:bg-red-200 transition"
                             >
                               <X size={16} />
                             </button>
@@ -571,7 +570,7 @@ export function DisputesManagement() {
                   </div>
 
                   {/* Written Explanation */}
-                  <div className="border-2 border-gray-200 rounded-xl p-6">
+                  <div className="border-2 border-gray-200 rounded-null-xl p-6">
                     <div className="mb-4">
                       <h3 className="font-bold text-lg mb-1">✍️ Written Explanation *</h3>
                       <p className="text-gray-600 text-sm">Explain your side of the story</p>
@@ -580,14 +579,14 @@ export function DisputesManagement() {
                       value={explanation}
                       onChange={(e) => setExplanation(e.target.value)}
                       rows={6}
-                      className="w-full p-4 border-2 border-gray-200 rounded-lg text-sm resize-y focus:border-blue-500 focus:outline-none transition"
+                      className="w-full p-4 border-2 border-gray-200 rounded-null-lg text-sm resize-y focus:border-blue-500 focus:outline-none transition"
                       placeholder="Example: The product was carefully inspected and photographed before shipping. I used bubble wrap and a padded envelope. The courier tracking shows no handling issues. The damage may have occurred after delivery..."
                     />
                   </div>
                 </div>
 
                 {/* Summary */}
-                <div className="flex gap-8 p-4 bg-gray-50 rounded-lg mt-6">
+                <div className="flex gap-8 p-4 bg-gray-50 rounded-null-lg mt-6">
                   <div className="flex items-center gap-2">
                     <span className="text-2xl">📎</span>
                     <span className="font-semibold">{uploadedFiles.length} file{uploadedFiles.length !== 1 ? 's' : ''} uploaded</span>
@@ -600,22 +599,22 @@ export function DisputesManagement() {
 
                 {/* Action Buttons */}
                 <div className="flex gap-4 mt-6 pt-6 border-t border-gray-200">
-                  <button 
+                  <button
                     onClick={() => setActiveView('detail')}
-                    className="px-6 py-3 bg-gray-100 text-gray-700 rounded-lg font-semibold hover:bg-gray-200 transition border border-gray-300"
+                    className="px-6 py-3 bg-gray-100 text-gray-700 rounded-null-lg font-semibold hover:bg-gray-200 transition border border-gray-300"
                   >
                     Cancel
                   </button>
-                  <button 
+                  <button
                     onClick={submitDisputeResponse}
-                    className="px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition"
+                    className="px-6 py-3 bg-blue-600 text-white rounded-null-lg font-semibold hover:bg-blue-700 transition"
                   >
                     📤 Submit Evidence
                   </button>
                 </div>
 
                 {/* Tips */}
-                <div className="flex gap-4 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500 mt-6">
+                <div className="flex gap-4 p-4 bg-blue-50 rounded-null-lg border-l-4 border-blue-500 mt-6">
                   <div className="text-3xl">💡</div>
                   <div>
                     <div className="font-bold mb-2">Tips for Strong Evidence:</div>
@@ -634,7 +633,7 @@ export function DisputesManagement() {
 
           {activeView === 'communicate' && selectedDispute && (
             <div className="space-y-6">
-              <button 
+              <button
                 onClick={() => setActiveView('detail')}
                 className="flex items-center gap-2 text-gray-600 hover:text-gray-900 font-semibold"
               >
@@ -642,14 +641,14 @@ export function DisputesManagement() {
                 Back to Details
               </button>
 
-              <div className="bg-white rounded-xl p-6 shadow-sm">
+              <div className="bg-white rounded-null-xl p-6 shadow-sm">
                 <div className="mb-6 pb-6 border-b border-gray-200">
                   <h2 className="text-xl font-bold mb-2">💬 Message Admin</h2>
                   <p className="text-gray-600">Dispute #{selectedDispute.id} • {selectedDispute.orderId}</p>
                 </div>
 
                 {/* Message Thread */}
-                <div className="max-h-96 overflow-y-auto p-4 bg-gray-50 rounded-lg mb-6">
+                <div className="max-h-96 overflow-y-auto p-4 bg-gray-50 rounded-null-lg mb-6">
                   {messages.length === 0 ? (
                     <div className="text-center py-12">
                       <div className="text-5xl mb-4">💬</div>
@@ -661,11 +660,10 @@ export function DisputesManagement() {
                       {messages.map(msg => (
                         <div
                           key={msg.id}
-                          className={`p-4 rounded-lg ${
-                            msg.sender === 'seller' 
-                              ? 'bg-white border-2 border-gray-200 ml-8' 
+                          className={`p-4 rounded-null-lg ${msg.sender === 'seller'
+                              ? 'bg-white border-2 border-gray-200 ml-8'
                               : 'bg-blue-50 border-2 border-blue-100 mr-8'
-                          }`}
+                            }`}
                         >
                           <div className="flex justify-between mb-2">
                             <span className="font-bold text-sm">
@@ -687,7 +685,7 @@ export function DisputesManagement() {
                     onChange={(e) => setNewMessage(e.target.value)}
                     placeholder="Type your message to the admin team..."
                     rows={3}
-                    className="w-full p-4 border-2 border-gray-200 rounded-lg text-sm resize-y focus:border-blue-500 focus:outline-none transition mb-4"
+                    className="w-full p-4 border-2 border-gray-200 rounded-null-lg text-sm resize-y focus:border-blue-500 focus:outline-none transition mb-4"
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' && !e.shiftKey) {
                         e.preventDefault();
@@ -704,7 +702,7 @@ export function DisputesManagement() {
                         input.onchange = () => alert('Files attached to message');
                         input.click();
                       }}
-                      className="flex items-center gap-2 px-4 py-2 bg-gray-100 border-2 border-gray-200 rounded-lg font-semibold text-sm hover:bg-gray-200 transition"
+                      className="flex items-center gap-2 px-4 py-2 bg-gray-100 border-2 border-gray-200 rounded-null-lg font-semibold text-sm hover:bg-gray-200 transition"
                     >
                       <Paperclip size={16} />
                       Attach
@@ -712,7 +710,7 @@ export function DisputesManagement() {
                     <button
                       onClick={sendMessage}
                       disabled={!newMessage.trim()}
-                      className="flex items-center gap-2 px-6 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="flex items-center gap-2 px-6 py-2 bg-blue-600 text-white rounded-null-lg font-semibold hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       Send
                       <Send size={16} />
@@ -733,7 +731,7 @@ export function DisputesManagement() {
                       <button
                         key={idx}
                         onClick={() => setNewMessage(response)}
-                        className="block w-full text-left p-3 bg-white border-2 border-gray-200 rounded-lg text-sm text-gray-600 hover:border-blue-300 hover:bg-blue-50 transition"
+                        className="block w-full text-left p-3 bg-white border-2 border-gray-200 rounded-null-lg text-sm text-gray-600 hover:border-blue-300 hover:bg-blue-50 transition"
                       >
                         {response}
                       </button>
@@ -742,7 +740,7 @@ export function DisputesManagement() {
                 </div>
 
                 {/* Response Time Info */}
-                <div className="flex gap-4 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+                <div className="flex gap-4 p-4 bg-blue-50 rounded-null-lg border-l-4 border-blue-500">
                   <span className="text-xl">ℹ️</span>
                   <span className="text-sm text-gray-600">
                     Admin typically responds within 2-4 hours during business hours (9 AM - 6 PM EAT)

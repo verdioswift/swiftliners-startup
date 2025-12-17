@@ -10,6 +10,7 @@ import { DisputesManagement } from '@/components/DisputesManagement';
 import { OrdersTab } from '@/components/OrdersTab';
 import StatusBadge from '@/components/StatusBadge';
 import { WithdrawalModal } from '@/components/WithdrawalModal';
+import { LinkGenerator } from '@/components/LinkGenerator';
 
 // Types
 interface Order {
@@ -83,6 +84,7 @@ export function SellerDashboard() {
     { id: 'orders', label: 'Orders', icon: ShoppingBag },
     { id: 'wallet', label: 'Wallet', icon: Wallet },
     { id: 'disputes', label: 'Disputes', icon: AlertTriangle },
+    { id: 'create_link', label: 'Create Link', icon: Plus },
     { id: 'social', label: 'Social Links', icon: Share2 },
     { id: 'settings', label: 'Settings', icon: Settings },
     { id: 'support', label: 'Support', icon: HelpCircle },
@@ -137,7 +139,7 @@ export function SellerDashboard() {
   const renderHome = () => (
     <div className="space-y-8">
       {/* Header Card */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl p-8 text-white">
+      <div className="bg-gradient-to-r from-blue-600 to-blue-800 rounded-null-2xl p-8 text-white">
         <div className="flex justify-between items-start">
           <div>
             <h1 className="text-4xl font-bold mb-2">Welcome back, {profile.name}! 👋</h1>
@@ -147,7 +149,7 @@ export function SellerDashboard() {
               {profile.isActive && ' • 🟢 Active Now'}
             </p>
           </div>
-          <button className="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg transition">
+          <button className="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-null-lg transition">
             <Bell size={20} />
           </button>
         </div>
@@ -161,7 +163,7 @@ export function SellerDashboard() {
           { label: 'Completed', value: orders.filter(o => o.status === 'completed').length, color: 'from-purple-500 to-pink-600' },
           { label: 'Total Revenue', value: `KES ${wallet.total.toLocaleString()}`, color: 'from-orange-500 to-red-600' },
         ].map((stat, idx) => (
-          <div key={idx} className={`bg-gradient-to-br ${stat.color} rounded-xl p-6 text-white shadow-lg`}>
+          <div key={idx} className={`bg-gradient-to-br ${stat.color} rounded-null-xl p-6 text-white shadow-lg`}>
             <p className="text-sm opacity-90 mb-2">{stat.label}</p>
             <p className="text-3xl font-bold">{stat.value}</p>
           </div>
@@ -170,24 +172,24 @@ export function SellerDashboard() {
 
       {/* Balance Cards */}
       <div className="grid md:grid-cols-3 gap-6">
-        <div className="bg-white border border-green-200 rounded-xl p-6">
+        <div className="bg-white border border-green-200 rounded-null-xl p-6">
           <p className="text-gray-600 text-sm mb-2">Available to Withdraw</p>
           <p className="text-3xl font-bold text-green-600 mb-4">KES {wallet.available.toLocaleString()}</p>
           <button
             onClick={() => setWithdrawalModal(true)}
-            className="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition font-semibold"
+            className="w-full bg-green-600 text-white py-2 rounded-null-lg hover:bg-green-700 transition font-semibold"
           >
             Withdraw Now
           </button>
         </div>
 
-        <div className="bg-white border border-yellow-200 rounded-xl p-6">
+        <div className="bg-white border border-yellow-200 rounded-null-xl p-6">
           <p className="text-gray-600 text-sm mb-2">Pending Escrow</p>
           <p className="text-3xl font-bold text-yellow-600 mb-4">KES {wallet.pending.toLocaleString()}</p>
           <p className="text-xs text-gray-500">({orders.filter(o => o.status === 'pending' || o.status === 'shipped').length} orders pending confirmation)</p>
         </div>
 
-        <div className="bg-white border border-blue-200 rounded-xl p-6">
+        <div className="bg-white border border-blue-200 rounded-null-xl p-6">
           <p className="text-gray-600 text-sm mb-2">Total Earnings</p>
           <p className="text-3xl font-bold text-blue-600 mb-2">KES {wallet.total.toLocaleString()}</p>
           <div className="flex items-center gap-1 text-green-600 text-sm">
@@ -197,7 +199,7 @@ export function SellerDashboard() {
       </div>
 
       {/* Action Board */}
-      <div className="bg-red-50 border border-red-200 rounded-xl p-6">
+      <div className="bg-red-50 border border-red-200 rounded-null-xl p-6">
         <h3 className="text-lg font-bold text-red-800 mb-4">🔴 Awaiting Your Action</h3>
         {orders.filter(o => o.status === 'pending').length === 0 ? (
           <div className="text-center py-8 text-gray-500">
@@ -207,7 +209,7 @@ export function SellerDashboard() {
         ) : (
           <div className="space-y-4">
             {orders.filter(o => o.status === 'pending').map((order) => (
-              <div key={order.id} className="bg-white p-4 rounded-lg border border-gray-200 hover:border-red-300 transition cursor-pointer">
+              <div key={order.id} className="bg-white p-4 rounded-null-lg border border-gray-200 hover:border-red-300 transition cursor-pointer">
                 <div className="flex justify-between items-start mb-2">
                   <div>
                     <p className="font-bold">Order #{order.id}</p>
@@ -217,8 +219,8 @@ export function SellerDashboard() {
                 </div>
                 <p className="text-gray-700 text-sm mb-3">{order.item} • KES {order.amount.toLocaleString()}</p>
                 <div className="flex gap-2">
-                  <button className="flex-1 bg-green-600 text-white py-1 rounded text-sm hover:bg-green-700 transition">Accept</button>
-                  <button className="flex-1 bg-red-600 text-white py-1 rounded text-sm hover:bg-red-700 transition">Reject</button>
+                  <button className="flex-1 bg-green-600 text-white py-1 rounded-null text-sm hover:bg-green-700 transition">Accept</button>
+                  <button className="flex-1 bg-red-600 text-white py-1 rounded-null text-sm hover:bg-red-700 transition">Reject</button>
                 </div>
               </div>
             ))}
@@ -227,7 +229,7 @@ export function SellerDashboard() {
       </div>
 
       {/* Recent Activity */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <div className="bg-white rounded-null-xl border border-gray-200 p-6">
         <h3 className="text-lg font-bold mb-4">📊 Recent Activity</h3>
         {transactions.length === 0 ? (
           <div className="text-center py-8 text-gray-500">
@@ -270,24 +272,24 @@ export function SellerDashboard() {
       <h2 className="text-2xl font-bold">💼 Wallet & Balance</h2>
 
       <div className="grid md:grid-cols-3 gap-6">
-        <div className="bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl p-8 text-white">
+        <div className="bg-gradient-to-br from-green-500 to-emerald-600 rounded-null-xl p-8 text-white">
           <p className="text-green-100 mb-2">Available to Withdraw</p>
           <p className="text-4xl font-bold mb-4">KES {wallet.available.toLocaleString()}</p>
           <button
             onClick={() => setWithdrawalModal(true)}
-            className="w-full bg-white text-green-600 py-3 rounded-lg hover:bg-gray-100 transition font-bold"
+            className="w-full bg-white text-green-600 py-3 rounded-null-lg hover:bg-gray-100 transition font-bold"
           >
             💸 Withdraw
           </button>
         </div>
 
-        <div className="bg-gradient-to-br from-yellow-500 to-orange-600 rounded-xl p-8 text-white">
+        <div className="bg-gradient-to-br from-yellow-500 to-orange-600 rounded-null-xl p-8 text-white">
           <p className="text-yellow-100 mb-2">Pending Escrow</p>
           <p className="text-4xl font-bold mb-2">KES {wallet.pending.toLocaleString()}</p>
           <p className="text-sm text-yellow-100">({orders.filter(o => o.status !== 'completed').length} orders pending)</p>
         </div>
 
-        <div className="bg-gradient-to-br from-blue-500 to-cyan-600 rounded-xl p-8 text-white">
+        <div className="bg-gradient-to-br from-blue-500 to-cyan-600 rounded-null-xl p-8 text-white">
           <p className="text-blue-100 mb-2">Total Earnings</p>
           <p className="text-4xl font-bold mb-2">KES {wallet.total.toLocaleString()}</p>
           <p className="text-sm text-blue-100">All time</p>
@@ -295,7 +297,7 @@ export function SellerDashboard() {
       </div>
 
       {/* Transaction History */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <div className="bg-white rounded-null-xl border border-gray-200 p-6">
         <h3 className="text-lg font-bold mb-6">📝 Transaction History</h3>
         {transactions.length === 0 ? (
           <div className="text-center py-12 text-gray-500">
@@ -306,9 +308,9 @@ export function SellerDashboard() {
         ) : (
           <div className="space-y-4">
             {transactions.map((tx, idx) => (
-              <div key={idx} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+              <div key={idx} className="flex items-center justify-between p-4 bg-gray-50 rounded-null-lg border border-gray-200">
                 <div className="flex items-center gap-4">
-                  <div className={`p-3 rounded-full ${tx.type === 'deposit' ? 'bg-green-100' : 'bg-red-100'}`}>
+                  <div className={`p-3 rounded-null-full ${tx.type === 'deposit' ? 'bg-green-100' : 'bg-red-100'}`}>
                     {tx.type === 'deposit' ? (
                       <ArrowDownLeft className="text-green-600" size={20} />
                     ) : (
@@ -341,31 +343,31 @@ export function SellerDashboard() {
 
       <div className="grid md:grid-cols-2 gap-6">
         {socialLinks.map((social, idx) => (
-          <div key={idx} className={`rounded-xl p-6 border-2 ${social.connected ? 'bg-green-50 border-green-300' : 'bg-gray-50 border-gray-300'}`}>
+          <div key={idx} className={`rounded-null-xl p-6 border-2 ${social.connected ? 'bg-green-50 border-green-300' : 'bg-gray-50 border-gray-300'}`}>
             <div className="flex justify-between items-start mb-4">
               <div>
                 <p className="text-3xl mb-2">{social.icon}</p>
                 <p className="font-bold text-lg">{social.name}</p>
                 <p className="text-sm text-gray-600">{social.handle || 'Not Connected'}</p>
               </div>
-              {social.connected && <span className="px-3 py-1 bg-green-200 text-green-800 rounded-full text-xs font-bold">✓ Connected</span>}
+              {social.connected && <span className="px-3 py-1 bg-green-200 text-green-800 rounded-null-full text-xs font-bold">✓ Connected</span>}
             </div>
             <div className="flex gap-2">
               {social.connected ? (
                 <>
-                  <button onClick={() => setShareModal(true)} className="flex-1 bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition text-sm font-semibold">
+                  <button onClick={() => setShareModal(true)} className="flex-1 bg-green-600 text-white py-2 rounded-null-lg hover:bg-green-700 transition text-sm font-semibold">
                     Share Link
                   </button>
-                  <button className="flex-1 bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400 transition text-sm font-semibold">
+                  <button className="flex-1 bg-gray-300 text-gray-700 py-2 rounded-null-lg hover:bg-gray-400 transition text-sm font-semibold">
                     Manage
                   </button>
                 </>
               ) : social.handle !== 'Coming Soon' ? (
-                <button className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition font-semibold">
+                <button className="w-full bg-blue-600 text-white py-2 rounded-null-lg hover:bg-blue-700 transition font-semibold">
                   Connect
                 </button>
               ) : (
-                <button disabled className="w-full bg-gray-300 text-gray-500 py-2 rounded-lg font-semibold cursor-not-allowed">
+                <button disabled className="w-full bg-gray-300 text-gray-500 py-2 rounded-null-lg font-semibold cursor-not-allowed">
                   Coming Soon
                 </button>
               )}
@@ -375,7 +377,7 @@ export function SellerDashboard() {
       </div>
 
       {/* Create Payment Link */}
-      <div className="bg-white rounded-xl border border-gray-200 p-8">
+      <div className="bg-white rounded-null-xl border border-gray-200 p-8">
         <h3 className="text-2xl font-bold mb-6">🔗 Create Payment Link</h3>
         <div className="space-y-4">
           <input
@@ -383,13 +385,13 @@ export function SellerDashboard() {
             placeholder="Item Name"
             value={paymentLinkForm.itemName}
             onChange={(e) => setPaymentLinkForm(prev => ({ ...prev, itemName: e.target.value }))}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-3 rounded-null-lg border border-gray-300 focus:outline-none focus:border-blue-500"
           />
           <textarea
             placeholder="Item Description (optional)"
             value={paymentLinkForm.description}
             onChange={(e) => setPaymentLinkForm(prev => ({ ...prev, description: e.target.value }))}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-3 rounded-null-lg border border-gray-300 focus:outline-none focus:border-blue-500"
             rows={3}
           />
           <input
@@ -397,11 +399,11 @@ export function SellerDashboard() {
             placeholder="Price (KES)"
             value={paymentLinkForm.price}
             onChange={(e) => setPaymentLinkForm(prev => ({ ...prev, price: e.target.value }))}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-3 rounded-null-lg border border-gray-300 focus:outline-none focus:border-blue-500"
           />
           <button
             onClick={handleCreatePaymentLink}
-            className="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white py-3 rounded-lg hover:shadow-lg transition font-bold text-lg"
+            className="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white py-3 rounded-null-lg hover:shadow-lg transition font-bold text-lg"
           >
             <Plus className="inline mr-2" size={20} />
             Generate Payment Link
@@ -417,28 +419,28 @@ export function SellerDashboard() {
       <h2 className="text-2xl font-bold">⚙️ Settings</h2>
 
       <div className="grid md:grid-cols-3 gap-6">
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
+        <div className="bg-white rounded-null-xl border border-gray-200 p-6">
           <p className="text-gray-600 text-sm mb-2">Profile Picture</p>
-          <div className="w-24 h-24 bg-gray-200 rounded-lg mb-4 flex items-center justify-center">
+          <div className="w-24 h-24 bg-gray-200 rounded-null-lg mb-4 flex items-center justify-center">
             <Camera size={32} className="text-gray-400" />
           </div>
-          <button className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition font-semibold text-sm">
+          <button className="w-full bg-blue-600 text-white py-2 rounded-null-lg hover:bg-blue-700 transition font-semibold text-sm">
             Change Photo
           </button>
         </div>
 
-        <div className="md:col-span-2 bg-white rounded-xl border border-gray-200 p-6">
+        <div className="md:col-span-2 bg-white rounded-null-xl border border-gray-200 p-6">
           <p className="font-bold text-lg mb-4">Verification Status</p>
           <div className="space-y-3">
-            <div className="flex justify-between items-center p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+            <div className="flex justify-between items-center p-3 bg-yellow-50 rounded-null-lg border border-yellow-200">
               <span className="font-semibold">ID Verification</span>
               <span className="text-yellow-600 font-bold">⏳ Pending</span>
             </div>
-            <div className="flex justify-between items-center p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+            <div className="flex justify-between items-center p-3 bg-yellow-50 rounded-null-lg border border-yellow-200">
               <span className="font-semibold">Phone</span>
               <span className="text-yellow-600 font-bold">⏳ Pending</span>
             </div>
-            <div className="flex justify-between items-center p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+            <div className="flex justify-between items-center p-3 bg-yellow-50 rounded-null-lg border border-yellow-200">
               <span className="font-semibold">M-Pesa</span>
               <span className="text-yellow-600 font-bold">⏳ Pending</span>
             </div>
@@ -446,7 +448,7 @@ export function SellerDashboard() {
         </div>
       </div>
 
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <div className="bg-white rounded-null-xl border border-gray-200 p-6">
         <p className="font-bold text-lg mb-4">Quick Settings</p>
         <div className="space-y-4">
           <div className="flex justify-between items-center">
@@ -466,7 +468,7 @@ export function SellerDashboard() {
 
       <button
         onClick={() => navigate('/')}
-        className="w-full bg-red-600 text-white py-3 rounded-lg hover:bg-red-700 transition font-bold text-lg"
+        className="w-full bg-red-600 text-white py-3 rounded-null-lg hover:bg-red-700 transition font-bold text-lg"
       >
         🚪 Log Out
       </button>
@@ -479,35 +481,35 @@ export function SellerDashboard() {
       <h2 className="text-2xl font-bold">❓ Help & Support</h2>
 
       <div className="grid md:grid-cols-3 gap-6">
-        <div className="bg-white rounded-xl border border-gray-200 p-6 text-center hover:shadow-lg transition cursor-pointer">
+        <div className="bg-white rounded-null-xl border border-gray-200 p-6 text-center hover:shadow-lg transition cursor-pointer">
           <MessageSquare className="w-12 h-12 mx-auto mb-4 text-blue-600" />
           <p className="font-bold mb-2">Live Chat</p>
           <p className="text-sm text-gray-600 mb-4">Available 9 AM - 6 PM</p>
-          <button className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition font-semibold">
+          <button className="w-full bg-blue-600 text-white py-2 rounded-null-lg hover:bg-blue-700 transition font-semibold">
             Start Chat
           </button>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200 p-6 text-center hover:shadow-lg transition cursor-pointer">
+        <div className="bg-white rounded-null-xl border border-gray-200 p-6 text-center hover:shadow-lg transition cursor-pointer">
           <Mail className="w-12 h-12 mx-auto mb-4 text-green-600" />
           <p className="font-bold mb-2">Email Support</p>
           <p className="text-sm text-gray-600 mb-4">support@swiftline.com</p>
-          <button className="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition font-semibold">
+          <button className="w-full bg-green-600 text-white py-2 rounded-null-lg hover:bg-green-700 transition font-semibold">
             Send Email
           </button>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200 p-6 text-center hover:shadow-lg transition cursor-pointer">
+        <div className="bg-white rounded-null-xl border border-gray-200 p-6 text-center hover:shadow-lg transition cursor-pointer">
           <Phone className="w-12 h-12 mx-auto mb-4 text-orange-600" />
           <p className="font-bold mb-2">Call Us</p>
           <p className="text-sm text-gray-600 mb-4">+254 701 234 567</p>
-          <button className="w-full bg-orange-600 text-white py-2 rounded-lg hover:bg-orange-700 transition font-semibold">
+          <button className="w-full bg-orange-600 text-white py-2 rounded-null-lg hover:bg-orange-700 transition font-semibold">
             Call Now
           </button>
         </div>
       </div>
 
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <div className="bg-white rounded-null-xl border border-gray-200 p-6">
         <p className="font-bold text-lg mb-4">Common Questions</p>
         <div className="space-y-3">
           {[
@@ -517,7 +519,7 @@ export function SellerDashboard() {
             'How to handle disputes?',
             'How to connect social media?',
           ].map((q, idx) => (
-            <div key={idx} className="p-3 bg-gray-50 rounded-lg border border-gray-200 hover:bg-gray-100 transition cursor-pointer flex justify-between items-center">
+            <div key={idx} className="p-3 bg-gray-50 rounded-null-lg border border-gray-200 hover:bg-gray-100 transition cursor-pointer flex justify-between items-center">
               <span>{q}</span>
               <ChevronRight size={20} className="text-gray-400" />
             </div>
@@ -544,10 +546,10 @@ export function SellerDashboard() {
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <button className="relative p-2 text-gray-700 hover:bg-gray-100 rounded-lg transition">
+            <button className="relative p-2 text-gray-700 hover:bg-gray-100 rounded-null-lg transition">
               <Bell size={24} />
             </button>
-            <button className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-cyan-600 text-white font-bold flex items-center justify-center">
+            <button className="w-10 h-10 rounded-null-full bg-gradient-to-br from-blue-500 to-cyan-600 text-white font-bold flex items-center justify-center">
               S
             </button>
           </div>
@@ -567,9 +569,9 @@ export function SellerDashboard() {
                     setActiveTab(item.id);
                     setSidebarOpen(false);
                   }}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition ${activeTab === item.id
-                      ? 'bg-blue-600 text-white font-semibold'
-                      : 'text-gray-700 hover:bg-gray-100'
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-null-lg transition ${activeTab === item.id
+                    ? 'bg-blue-600 text-white font-semibold'
+                    : 'text-gray-700 hover:bg-gray-100'
                     }`}
                 >
                   <Icon size={20} />
@@ -586,6 +588,7 @@ export function SellerDashboard() {
           {activeTab === 'orders' && renderOrders()}
           {activeTab === 'wallet' && renderWallet()}
           {activeTab === 'disputes' && renderDisputes()}
+          {activeTab === 'create_link' && <LinkGenerator />}
           {activeTab === 'social' && renderSocial()}
           {activeTab === 'settings' && renderSettings()}
           {activeTab === 'support' && renderSupport()}
@@ -602,7 +605,7 @@ export function SellerDashboard() {
       {/* Share Modal */}
       {shareModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-xl max-w-md w-full p-8">
+          <div className="bg-white rounded-null-xl max-w-md w-full p-8">
             <div className="flex justify-between items-center mb-6">
               <h3 className="text-2xl font-bold">🔗 Share on Social</h3>
               <button onClick={() => setShareModal(false)} className="text-gray-500 hover:text-gray-700">
@@ -610,23 +613,23 @@ export function SellerDashboard() {
               </button>
             </div>
 
-            <div className="bg-blue-50 p-4 rounded-lg mb-6 border border-blue-200">
+            <div className="bg-blue-50 p-4 rounded-null-lg mb-6 border border-blue-200">
               <p className="text-sm font-mono text-blue-900 break-all">Create a payment link first to share</p>
             </div>
 
             <div className="space-y-3 mb-6">
-              <button className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-lg bg-pink-600 text-white hover:bg-pink-700 transition font-semibold">
+              <button className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-null-lg bg-pink-600 text-white hover:bg-pink-700 transition font-semibold">
                 📸 Share on Instagram
               </button>
-              <button className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-lg bg-green-600 text-white hover:bg-green-700 transition font-semibold">
+              <button className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-null-lg bg-green-600 text-white hover:bg-green-700 transition font-semibold">
                 💬 Share on WhatsApp
               </button>
-              <button className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition font-semibold">
+              <button className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-null-lg bg-blue-600 text-white hover:bg-blue-700 transition font-semibold">
                 👍 Share on Facebook
               </button>
             </div>
 
-            <button onClick={() => setShareModal(false)} className="w-full px-4 py-3 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 transition font-semibold">
+            <button onClick={() => setShareModal(false)} className="w-full px-4 py-3 rounded-null-lg bg-gray-200 text-gray-700 hover:bg-gray-300 transition font-semibold">
               Close
             </button>
           </div>

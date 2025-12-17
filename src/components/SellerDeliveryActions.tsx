@@ -65,7 +65,7 @@ export function SellerDeliveryActions({ transactionId, initialStatus }: Props) {
   }
 
   return (
-    <section className="rounded-lg border border-border bg-card p-4 text-sm">
+    <section className="rounded-null-lg border border-border bg-card p-4 text-sm">
       <h2 className="mb-2 font-semibold text-card-foreground">Delivery</h2>
       <p className="mb-3 text-muted-foreground">
         Once you have delivered the item/service, mark it as delivered. Optionally,
@@ -78,7 +78,7 @@ export function SellerDeliveryActions({ transactionId, initialStatus }: Props) {
           value={evidenceUrls}
           onChange={(e) => setEvidenceUrls(e.target.value)}
           placeholder="https://... , https://..."
-          className="min-h-[60px] rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground outline-none ring-ring focus:ring-2"
+          className="min-h-[60px] rounded-null-md border border-input bg-background px-3 py-2 text-sm text-foreground outline-none ring-ring focus:ring-2"
         />
       </label>
 
@@ -86,13 +86,13 @@ export function SellerDeliveryActions({ transactionId, initialStatus }: Props) {
         type="button"
         onClick={handleMarkDelivered}
         disabled={loading || status === "DELIVERED"}
-        className="mt-3 inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
+        className="mt-3 inline-flex items-center justify-center rounded-null-md bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
       >
         {status === "DELIVERED"
           ? "Already marked delivered"
           : loading
-          ? "Saving..."
-          : "Mark delivered"}
+            ? "Saving..."
+            : "Mark delivered"}
       </button>
 
       {error && (

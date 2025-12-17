@@ -54,7 +54,7 @@ export function BuyerConfirmActions({ transactionId, initialStatus }: Props) {
   }
 
   return (
-    <section className="rounded-lg border border-border bg-card p-4 text-sm">
+    <section className="rounded-null-lg border border-border bg-card p-4 text-sm">
       <h2 className="mb-2 font-semibold text-card-foreground">Buyer confirmation</h2>
       <p className="mb-3 text-muted-foreground">
         If you have received the item or service as expected, confirm below so we can
@@ -65,13 +65,13 @@ export function BuyerConfirmActions({ transactionId, initialStatus }: Props) {
         type="button"
         onClick={handleConfirm}
         disabled={loading || status === "COMPLETED"}
-        className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
+        className="inline-flex items-center justify-center rounded-null-md bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
       >
         {status === "COMPLETED"
           ? "Already confirmed"
           : loading
-          ? "Confirming..."
-          : "I have received the item"}
+            ? "Confirming..."
+            : "I have received the item"}
       </button>
 
       {error && (

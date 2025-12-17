@@ -74,7 +74,7 @@ export function PaymentPage() {
   if (loading) {
     return (
       <main className="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center px-4 py-10">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-null-full border-4 border-primary border-t-transparent" />
       </main>
     );
   }
@@ -101,14 +101,14 @@ export function PaymentPage() {
         </p>
       </header>
 
-      <section className="rounded-lg border border-border bg-card p-4 text-sm">
+      <section className="rounded-null-lg border border-border bg-card p-4 text-sm">
         <div className="space-y-2">
           <p className="text-card-foreground">
             <span className="font-medium">Amount:</span> {data.amount} {data.currency}
           </p>
           <p className="text-card-foreground">
             <span className="font-medium">Status:</span>{" "}
-            <span className="inline-flex items-center rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">
+            <span className="inline-flex items-center rounded-null-full bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">
               {data.status}
             </span>
           </p>
