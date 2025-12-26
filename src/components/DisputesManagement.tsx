@@ -1,5 +1,5 @@
-import { useState, useRef } from 'react';
-import { ArrowLeft, HelpCircle, Upload, Send, Paperclip, X, Eye, FileText, Image, Video } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowLeft, HelpCircle, Upload, Send, Paperclip, X, Eye } from 'lucide-react';
 
 interface Dispute {
   id: string;
@@ -35,7 +35,7 @@ interface Message {
 }
 
 export function DisputesManagement() {
-  const [disputes, setDisputes] = useState<Dispute[]>([]);
+  const [disputes] = useState<Dispute[]>([]);
   const [selectedDispute, setSelectedDispute] = useState<Dispute | null>(null);
   const [activeView, setActiveView] = useState<'list' | 'detail' | 'upload' | 'communicate'>('list');
   const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>([]);
@@ -43,7 +43,6 @@ export function DisputesManagement() {
   const [newMessage, setNewMessage] = useState('');
   const [filter, setFilter] = useState<'all' | 'open' | 'under_review' | 'resolved'>('all');
   const [explanation, setExplanation] = useState('');
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>, category: string) => {
     const files = Array.from(e.target.files || []);

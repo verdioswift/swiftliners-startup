@@ -13,4 +13,7 @@ export default defineConfig({
     host: "::",
     port: 8080,
   },
+  optimizeDeps: {
+    include: ['socket.io-client'],
+  },
 });

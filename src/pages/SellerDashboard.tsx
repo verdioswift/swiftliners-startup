@@ -58,7 +58,6 @@ export function SellerDashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [withdrawalModal, setWithdrawalModal] = useState(false);
   const [shareModal, setShareModal] = useState(false);
-  const [withdrawalAmount, setWithdrawalAmount] = useState('');
 
   // Empty data states - ready for API integration
   const [orders] = useState<Order[]>([]);
@@ -90,26 +89,6 @@ export function SellerDashboard() {
     { id: 'support', label: 'Support', icon: HelpCircle },
   ];
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'pending': return 'bg-yellow-500/20 text-yellow-600 border-yellow-200';
-      case 'shipped': return 'bg-blue-500/20 text-blue-600 border-blue-200';
-      case 'completed': return 'bg-green-500/20 text-green-600 border-green-200';
-      case 'dispute': return 'bg-red-500/20 text-red-600 border-red-200';
-      default: return 'bg-gray-500/20 text-gray-600 border-gray-200';
-    }
-  };
-
-  const getStatusLabel = (status: string) => {
-    const labels: Record<string, string> = {
-      pending: '🟡 Awaiting Acceptance',
-      shipped: '🚚 In Transit',
-      completed: '✅ Completed',
-      dispute: '🚨 Dispute Opened'
-    };
-    return labels[status] || status;
-  };
-
   const handleCreatePaymentLink = () => {
     if (!paymentLinkForm.itemName || !paymentLinkForm.price) {
       alert('Please fill in item name and price');
@@ -118,21 +97,6 @@ export function SellerDashboard() {
     // TODO: API integration to create payment link
     alert('Payment link functionality coming soon!');
     setPaymentLinkForm({ itemName: '', description: '', price: '' });
-  };
-
-  const handleWithdraw = () => {
-    if (!withdrawalAmount || Number(withdrawalAmount) <= 0) {
-      alert('Please enter a valid amount');
-      return;
-    }
-    if (Number(withdrawalAmount) > wallet.available) {
-      alert('Insufficient funds');
-      return;
-    }
-    // TODO: API integration for withdrawal
-    alert('Withdrawal functionality coming soon!');
-    setWithdrawalModal(false);
-    setWithdrawalAmount('');
   };
 
   // HOME TAB

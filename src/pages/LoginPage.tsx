@@ -1,32 +1,82 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, ArrowRight } from 'lucide-react';
+import { ArrowRight, Phone } from 'lucide-react';
+import { z } from 'zod';
+import { useAuth } from '@/contexts/AuthContext';
 
 export function LoginPage() {
     const navigate = useNavigate();
-    const [showPassword, setShowPassword] = useState(false);
-    const [formData, setFormData] = useState({
-        email: '',
-        password: ''
-    });
+    const { login, requestOTP } = useAuth();
+    const [step, setStep] = useState<'phone' | 'otp'>('phone');
+    const [phone, setPhone] = useState('');
+    const [otp, setOtp] = useState('');
     const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState('');
+    const [devOtp, setDevOtp] = useState<string | null>(null);
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const phoneSchema = z
+        .string()
+        .trim()
+        .refine((val) => {
+            const digits = val.replace(/\D/g, '');
+            return digits.length >= 10 && digits.length <= 15;
+        }, 'Enter a valid phone number');
+
+    const normalizePhone = (val: string) => val.replace(/\D/g, '');
+
+    const handleRequestOTP = async (e: React.FormEvent) => {
         e.preventDefault();
-        setIsLoading(true);
+        setError('');
 
-        // Simulate login
-        setTimeout(() => {
-            setIsLoading(false);
-            // Mock navigation - in real app, decode token to redirect
-            if (formData.email.includes('seller')) {
+        const parsed = phoneSchema.safeParse(phone);
+        if (!parsed.success) {
+            setError(parsed.error.issues[0]?.message || 'Enter a valid phone number');
+            return;
+        }
+
+        const normalizedPhone = normalizePhone(phone);
+
+        setIsLoading(true);
+        const result = await requestOTP(normalizedPhone, 'LOGIN');
+        
+        if (result.success) {
+            setStep('otp');
+            if (result.otp) {
+                setDevOtp(result.otp); // For development only
+            }
+        } else {
+            setError(result.error || 'Failed to send OTP');
+        }
+        setIsLoading(false);
+    };
+
+    const handleLogin = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setError('');
+
+        const parsed = phoneSchema.safeParse(phone);
+        if (!parsed.success) {
+            setError(parsed.error.issues[0]?.message || 'Enter a valid phone number');
+            return;
+        }
+
+        setIsLoading(true);
+        const normalizedPhone = normalizePhone(phone);
+        const result = await login(normalizedPhone, otp);
+
+        if (result.success) {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            if (user.role === 'SELLER') {
                 navigate('/seller');
-            } else if (formData.email.includes('admin')) {
+            } else if (user.role === 'ADMIN') {
                 navigate('/admin');
             } else {
                 navigate('/buyer');
             }
-        }, 1500);
+        } else {
+            setError(result.error || 'Login failed');
+        }
+        setIsLoading(false);
     };
 
     return (
@@ -52,60 +102,92 @@ export function LoginPage() {
                 <div className="max-w-md w-full">
                     <div className="text-center lg:text-left mb-10">
                         <h2 className="text-3xl font-black text-gray-900 mb-2">Welcome Back! 👋</h2>
-                        <p className="text-gray-500">Enter your details to access your account.</p>
+                        <p className="text-gray-500">
+                            {step === 'phone' ? 'Enter your phone number to receive OTP.' : 'Enter the OTP sent to your phone.'}
+                        </p>
                     </div>
 
-                    <form onSubmit={handleSubmit} className="space-y-6">
-                        <div>
-                            <label className="block text-sm font-bold text-gray-700 mb-2">Email Address</label>
-                            <input
-                                type="email"
-                                required
-                                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-green-500 focus:ring-4 focus:ring-green-500/10 transition"
-                                placeholder="name@example.com"
-                                value={formData.email}
-                                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                            />
+                    {error && (
+                        <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-red-600 text-sm">
+                            {error}
                         </div>
+                    )}
 
-                        <div>
-                            <label className="block text-sm font-bold text-gray-700 mb-2">Password</label>
-                            <div className="relative">
+                    {devOtp && (
+                        <div className="mb-6 p-4 bg-yellow-50 border border-yellow-200 rounded-xl text-yellow-700 text-sm">
+                            <strong>Dev Mode:</strong> Your OTP is <code className="font-mono bg-yellow-100 px-2 py-1 rounded">{devOtp}</code>
+                        </div>
+                    )}
+
+                    {step === 'phone' ? (
+                        <form onSubmit={handleRequestOTP} className="space-y-6">
+                            <div>
+                                <label className="block text-sm font-bold text-gray-700 mb-2">Phone Number</label>
+                                <div className="relative">
+                                    <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+                                    <input
+                                        type="tel"
+                                        required
+                                        className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-green-500 focus:ring-4 focus:ring-green-500/10 transition"
+                                        placeholder="+254 7XX XXX XXX"
+                                        value={phone}
+                                        onChange={(e) => setPhone(e.target.value)}
+                                    />
+                                </div>
+                            </div>
+
+                            <button
+                                type="submit"
+                                disabled={isLoading}
+                                className="w-full bg-gray-900 text-white font-bold py-4 rounded-xl hover:bg-black transition transform hover:scale-[1.02] flex items-center justify-center gap-2"
+                            >
+                                {isLoading ? (
+                                    <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                                ) : (
+                                    <>
+                                        Send OTP <ArrowRight size={20} />
+                                    </>
+                                )}
+                            </button>
+                        </form>
+                    ) : (
+                        <form onSubmit={handleLogin} className="space-y-6">
+                            <div>
+                                <label className="block text-sm font-bold text-gray-700 mb-2">Enter OTP</label>
                                 <input
-                                    type={showPassword ? "text" : "password"}
+                                    type="text"
                                     required
-                                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-green-500 focus:ring-4 focus:ring-green-500/10 transition"
-                                    placeholder="••••••••"
-                                    value={formData.password}
-                                    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                                    maxLength={6}
+                                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-green-500 focus:ring-4 focus:ring-green-500/10 transition text-center text-2xl tracking-widest font-mono"
+                                    placeholder="000000"
+                                    value={otp}
+                                    onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
                                 />
-                                <button
-                                    type="button"
-                                    onClick={() => setShowPassword(!showPassword)}
-                                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-                                >
-                                    {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-                                </button>
                             </div>
-                            <div className="flex justify-end mt-2">
-                                <a href="#" className="text-sm font-bold text-green-600 hover:text-green-700">Forgot Password?</a>
-                            </div>
-                        </div>
 
-                        <button
-                            type="submit"
-                            disabled={isLoading}
-                            className="w-full bg-gray-900 text-white font-bold py-4 rounded-xl hover:bg-black transition transform hover:scale-[1.02] flex items-center justify-center gap-2"
-                        >
-                            {isLoading ? (
-                                <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                            ) : (
-                                <>
-                                    Sign In <ArrowRight size={20} />
-                                </>
-                            )}
-                        </button>
-                    </form>
+                            <button
+                                type="submit"
+                                disabled={isLoading || otp.length !== 6}
+                                className="w-full bg-gray-900 text-white font-bold py-4 rounded-xl hover:bg-black transition transform hover:scale-[1.02] flex items-center justify-center gap-2 disabled:opacity-50"
+                            >
+                                {isLoading ? (
+                                    <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                                ) : (
+                                    <>
+                                        Sign In <ArrowRight size={20} />
+                                    </>
+                                )}
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={() => { setStep('phone'); setOtp(''); setDevOtp(null); }}
+                                className="w-full text-gray-600 hover:text-gray-900 text-sm font-semibold"
+                            >
+                                ← Change phone number
+                            </button>
+                        </form>
+                    )}
 
                     <div className="mt-8 text-center text-sm text-gray-500">
                         Don't have an account?
